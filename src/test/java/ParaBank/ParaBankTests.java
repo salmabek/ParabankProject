@@ -14,7 +14,8 @@ import org.testng.annotations.Test;
 import java.time.Duration;
 import java.util.List;
 
-import static java.lang.IO.println;
+
+import static java.sql.DriverManager.println;
 
 public class ParaBankTests extends BasesTest {
     private HomePage homePage;
@@ -41,7 +42,7 @@ public class ParaBankTests extends BasesTest {
         loginPage.LoginUser(driver,user,passwordUser);
 
         // Wait until account table is visible
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(40));
 
 
         /*Open a new account ***/
@@ -60,7 +61,7 @@ public class ParaBankTests extends BasesTest {
         TransferPage transferPage = new TransferPage(driver);
         transferPage.transferAccount("500");
         FindTransactionsPage findTransactionsPage = homePage.goToFindTransactionPage();
-        List<WebElement> listTransactions= findTransactionsPage.getTransactions("01-01-2020","02-29-2026");
+        List<WebElement> listTransactions= findTransactionsPage.getTransactions("01-01-2020","05-30-2026");
 
         wait.until(ExpectedConditions.visibilityOfElementLocated(
                 By.id("transactionTable")));

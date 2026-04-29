@@ -16,7 +16,7 @@ public class BasesTest {
     @BeforeClass
     /* Set Up the properties */
     public void setUp(){
-        System.setProperty("webdriver.chrome.driver","ressources/chromedriver/chromedriver/chromedriver.exe");
+        System.setProperty("webdriver.chrome.driver","C://chromedriver//chromedriver.exe");
         driver = new ChromeDriver();
         driver.manage().window().maximize();
         goPage();
